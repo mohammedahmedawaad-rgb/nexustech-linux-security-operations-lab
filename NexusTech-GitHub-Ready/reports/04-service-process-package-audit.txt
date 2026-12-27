@@ -1,0 +1,89 @@
+======================================
+NEXUSTECH - SERVICE AND PROCESS AUDIT
+======================================
+
+DATE:
+Fri Dec 25 06:14:22 AM EET 2026
+
+SERVER:
+nexustech-rhel9
+
+===== PACKAGE STATUS =====
+httpd-2.4.62-18.el9_9.1.x86_64
+curl-7.76.1-44.el9_9.1.x86_64
+openssh-server-9.9p1-17.el9_9.x86_64
+
+===== ENABLED REPOSITORIES =====
+Updating Subscription Management repositories.
+repo id                          repo name
+rhel-9-for-x86_64-appstream-rpms Red Hat Enterprise Linux 9 for x86_64 - AppStream (RPMs)
+rhel-9-for-x86_64-baseos-rpms    Red Hat Enterprise Linux 9 for x86_64 - BaseOS (RPMs)
+
+===== SERVICE STATUS =====
+active
+enabled
+active
+enabled
+
+===== PROCESS INVENTORY =====
+29329 /usr/sbin/httpd -DFOREGROUND
+29330 /usr/sbin/httpd -DFOREGROUND
+29331 /usr/sbin/httpd -DFOREGROUND
+29332 /usr/sbin/httpd -DFOREGROUND
+29333 /usr/sbin/httpd -DFOREGROUND
+
+===== HTTPD RESOURCE USAGE =====
+    PID    PPID USER     %CPU %MEM STAT CMD
+  29329       1 root      0.0  0.7 Ss   /usr/sbin/httpd -DFOREGROUND
+  29330   29329 apache    0.0  0.4 S    /usr/sbin/httpd -DFOREGROUND
+  29331   29329 apache    0.0  0.6 Sl   /usr/sbin/httpd -DFOREGROUND
+  29332   29329 apache    0.0  0.5 Sl   /usr/sbin/httpd -DFOREGROUND
+  29333   29329 apache    0.0  0.5 Sl   /usr/sbin/httpd -DFOREGROUND
+
+===== LISTENING PORT =====
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                                                                     
+LISTEN 0      511        127.0.0.1:80        0.0.0.0:*    users:(("httpd",pid=29333,fd=3),("httpd",pid=29332,fd=3),("httpd",pid=29331,fd=3),("httpd",pid=29329,fd=3))
+
+===== HTTP RESPONSE =====
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0   292    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/1.1 200 OK
+Date: Fri, 25 Dec 2026 04:14:26 GMT
+Server: Apache/2.4.62 (Red Hat Enterprise Linux)
+Last-Modified: Fri, 25 Dec 2026 00:18:32 GMT
+ETag: "124-6636a43a1d662"
+Accept-Ranges: bytes
+Content-Length: 292
+Content-Type: text/html; charset=UTF-8
+
+
+===== SERVICE JOURNAL =====
+Dec 25 02:22:28 nexustech-rhel9 systemd[1]: Starting The Apache HTTP Server...
+Dec 25 02:22:29 nexustech-rhel9 httpd[29329]: AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 192.0.2.10. Set the 'ServerName' directive globally to suppress this message
+Dec 25 02:22:30 nexustech-rhel9 httpd[29329]: Server configured, listening on: 127.0.0.1 port 80
+Dec 25 02:22:30 nexustech-rhel9 systemd[1]: Started The Apache HTTP Server.
+
+===== APACHE ACCESS LOG =====
+127.0.0.1 - - [25/Dec/2026:05:56:55 +0200] "HEAD / HTTP/1.1" 200 - "-" "curl/7.76.1"
+127.0.0.1 - - [25/Dec/2026:05:57:11 +0200] "GET / HTTP/1.1" 200 292 "-" "curl/7.76.1"
+127.0.0.1 - - [25/Dec/2026:06:14:00 +0200] "HEAD / HTTP/1.1" 200 - "-" "curl/7.76.1"
+127.0.0.1 - - [25/Dec/2026:06:14:08 +0200] "HEAD / HTTP/1.1" 200 - "-" "curl/7.76.1"
+127.0.0.1 - - [25/Dec/2026:06:14:26 +0200] "HEAD / HTTP/1.1" 200 - "-" "curl/7.76.1"
+
+===== APACHE ERROR LOG =====
+[Fri Dec 25 02:22:29.263123 2026] [core:notice] [pid 29329:tid 29329] SELinux policy enabled; httpd running as context system_u:system_r:httpd_t:s0
+[Fri Dec 25 02:22:29.268751 2026] [suexec:notice] [pid 29329:tid 29329] AH01232: suEXEC mechanism enabled (wrapper: /usr/sbin/suexec)
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 192.0.2.10. Set the 'ServerName' directive globally to suppress this message
+[Fri Dec 25 02:22:30.260753 2026] [lbmethod_heartbeat:notice] [pid 29329:tid 29329] AH02282: No slotmem from mod_heartmonitor
+[Fri Dec 25 02:22:30.270791 2026] [mpm_event:notice] [pid 29329:tid 29329] AH00489: Apache/2.4.62 (Red Hat Enterprise Linux) configured -- resuming normal operations
+[Fri Dec 25 02:22:30.270872 2026] [core:notice] [pid 29329:tid 29329] AH00094: Command line: '/usr/sbin/httpd -D FOREGROUND'
+
+===== DNF HISTORY =====
+Updating Subscription Management repositories.
+ID     | Command line                                                      | Date and time    | Action(s)      | Altered
+------------------------------------------------------------------------------------------------------------------------
+     2 | install -y httpd curl                                             | 2026-12-25 01:39 | Install        |   11  <
+     1 |                                                                   | 2026-12-19 11:09 | Install        |  703 >E

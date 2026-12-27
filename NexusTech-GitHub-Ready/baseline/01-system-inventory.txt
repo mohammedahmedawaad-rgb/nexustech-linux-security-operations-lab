@@ -1,0 +1,32 @@
+NEXUSTECH - INITIAL SYSTEM INVENTORY (SANITIZED)
+Capture date: December 20, 2026
+
+Operating System: Red Hat Enterprise Linux 9.9 (Plow)
+Kernel family: RHEL 9 / Linux 5.14 (captured build details omitted)
+Architecture: x86_64
+Virtualization: VMware Workstation virtual machine
+Allocated CPU: 2 vCPU
+Memory: approximately 1.6 GiB
+Virtual disk: approximately 25 GiB
+Root filesystem: XFS on LVM
+Swap: approximately 2 GiB
+SELinux: Enforcing
+Time synchronization: active at the time of capture
+
+Network configuration:
+- One active Ethernet interface was observed.
+- The original private IP, gateway, DNS address, MAC address,
+  connection UUID, and IPv6 link-local identifier were removed.
+
+Identity and device identifiers:
+- The personal Linux account was replaced with the generic name labadmin.
+- Machine ID and Boot ID were removed.
+- Hardware-specific CPU model information was omitted.
+
+Historical note:
+- The earliest inventory capture showed the static hostname unset.
+- Later project records show the lab hostname configured as nexustech-rhel9.
+
+The raw inventory contained a mistyped failed-service command invocation;
+therefore, this sanitized summary does not claim that the initial
+failed-service check succeeded.

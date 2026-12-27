@@ -1,0 +1,72 @@
+==========================================
+NEXUSTECH - EMPLOYEE ACCESS AUDIT
+==========================================
+
+DATE:
+Wed Dec 23 04:18:00 AM EET 2026
+
+SERVER:
+nexustech-rhel9
+
+===== EMPLOYEE ACCOUNT DETAILS =====
+
+----- USER: sysadmin01 -----
+sysadmin01:1001:1001:Linux System Administrator:/home/sysadmin01:/bin/bash
+uid=1001(sysadmin01) gid=1001(linux-admins) groups=1001(linux-admins),10(wheel)
+drwx------. 2 sysadmin01 linux-admins 62 Dec 23 00:47 /home/sysadmin01
+
+----- USER: netops01 -----
+netops01:1002:1002:Networl Engineer:/home/netops01:/bin/bash
+uid=1002(netops01) gid=1002(network-team) groups=1002(network-team)
+drwx------. 2 netops01 network-team 62 Dec 23 00:48 /home/netops01
+
+----- USER: soc01 -----
+soc01:1003:1003:Soc Analyst:/home/soc01:/bin/bash
+uid=1003(soc01) gid=1003(soc-analysts) groups=1003(soc-analysts),1005(auditors)
+drwx------. 2 soc01 soc-analysts 62 Dec 23 00:51 /home/soc01
+
+----- USER: dev01 -----
+dev01:1004:1004:Software Developer:/home/dev01:/bin/bash
+uid=1004(dev01) gid=1004(developers) groups=1004(developers)
+drwx------. 2 dev01 developers 62 Dec 23 00:53 /home/dev01
+
+----- USER: audit01 -----
+audit01:1005:1005:Security Auditor:/home/audit01:/bin/bash
+uid=1005(audit01) gid=1005(auditors) groups=1005(auditors)
+drwx------. 2 audit01 auditors 62 Dec 23 00:54 /home/audit01
+
+===== DEPARTMENT GROUPS =====
+linux-admins:x:1001:
+network-team:x:1002:
+soc-analysts:x:1003:
+developers:x:1004:
+auditors:x:1005:soc01
+wheel:x:10:labadmin,sysadmin01
+
+===== SUDO CONFIGURATION VALIDATION =====
+/etc/sudoers: parsed OK
+
+===== ADMINISTRATIVE ACCESS =====
+
+----- SUDO AUDIT: sysadmin01 -----
+Matching Defaults entries for sysadmin01 on nexustech-rhel9:
+    !visiblepw, always_set_home, match_group_by_gid, always_query_group_plugin, env_reset, env_keep="COLORS DISPLAY
+    HOSTNAME HISTSIZE KDEDIR LS_COLORS", env_keep+="MAIL PS1 PS2 QTDIR USERNAME LANG LC_ADDRESS LC_CTYPE",
+    env_keep+="LC_COLLATE LC_IDENTIFICATION LC_MEASUREMENT LC_MESSAGES", env_keep+="LC_MONETARY LC_NAME LC_NUMERIC
+    LC_PAPER LC_TELEPHONE", env_keep+="LC_TIME LC_ALL LANGUAGE LINGUAS _XKB_CHARSET XAUTHORITY",
+    secure_path=/sbin\:/bin\:/usr/sbin\:/usr/bin
+
+User sysadmin01 may run the following commands on nexustech-rhel9:
+    (ALL) ALL
+
+----- SUDO AUDIT: netops01 -----
+User netops01 is not allowed to run sudo on nexustech-rhel9.
+
+----- SUDO AUDIT: soc01 -----
+User soc01 is not allowed to run sudo on nexustech-rhel9.
+
+----- SUDO AUDIT: dev01 -----
+User dev01 is not allowed to run sudo on nexustech-rhel9.
+
+----- SUDO AUDIT: audit01 -----
+User audit01 is not allowed to run sudo on nexustech-rhel9.

@@ -1,0 +1,26 @@
+NEXUSTECH - FINAL VALIDATION SUMMARY (SANITIZED)
+Date: December 27, 2026
+Platform: Red Hat Enterprise Linux 9.9 on VMware
+
+SCRIPTED CHECK RESULTS
+- PASS checks: 16
+- WARN checks: 0
+- The required project files listed in the script were found.
+- Current execution account belonged to the wheel group.
+- SSH service was active.
+- Health-check script syntax validation succeeded.
+- The health-check script executed and generated a report.
+- No failed systemd units were listed in this capture.
+- SELinux reported Enforcing.
+
+IMPORTANT QUALIFICATION
+The unprivileged final-validation run could not query firewalld state:
+firewall-cmd returned an authorization error. The script did not count
+that as a WARN, so 16 PASS / 0 WARN must not be interpreted as every
+security check being independently verified. A separate security
+assessment recorded firewalld as active.
+
+PRIVACY
+Private IP addresses, MAC addresses, machine identifiers, process
+session details, personal account names, and absolute home-directory
+paths have been removed from this public copy.

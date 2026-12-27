@@ -1,0 +1,32 @@
+NEXUSTECH - SOC INVESTIGATION SUMMARY (SANITIZED)
+Investigation snapshot: December 26, 2026
+
+LOG SOURCES REVIEWED
+- SSH service journal and authentication records.
+- sudo activity records.
+- Linux audit events related to authentication and account activity.
+- SELinux AVC and related event searches.
+- General system journal warnings.
+
+OBSERVATIONS
+- A successful SSH authentication session was recorded for the lab
+  administrator account. The account name, client address, session IDs,
+  and raw audit records have been removed from this public summary.
+- sudo activity was recorded during administrative inspection tasks.
+- No SELinux AVC matches were returned in the reviewed search window.
+- Several kernel, virtual hardware, and service warnings appeared in
+  the system journal; these require contextual review and are not by
+  themselves proof of a security incident.
+- A controlled NEXUSTECH-SOC logger event was generated as a synthetic
+  test marker to confirm local journal visibility.
+
+INVESTIGATION CONCLUSION
+- The reviewed records demonstrate local authentication and privileged-
+  activity investigation.
+- The controlled SOC marker is synthetic, not a real attack or incident.
+- No confirmed security incident is established by this lab snapshot.
+- This work represents local log investigation only; no external SIEM
+  ingestion or FortiSIEM connection was configured.
+
+Privacy note: raw login records, personal account names, host paths,
+client IP addresses, and audit session details were removed.

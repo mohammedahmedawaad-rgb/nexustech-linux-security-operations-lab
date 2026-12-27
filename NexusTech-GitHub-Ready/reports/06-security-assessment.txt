@@ -1,0 +1,47 @@
+NEXUSTECH - SECURITY ASSESSMENT SUMMARY (SANITIZED)
+Assessment snapshot: December 25, 2026
+
+IDENTITY AND PRIVILEGE
+- root was the only account observed with UID 0.
+- The lab administrator and the designated Linux administrator account
+  were members of the wheel group at the time of assessment.
+- Department accounts were reviewed against their intended group roles.
+- sudoers syntax validation completed successfully.
+
+SENSITIVE FILE PERMISSIONS
+- /etc/passwd and /etc/group were readable as expected for account lookup.
+- /etc/shadow and /etc/gshadow were restricted to root.
+- /etc/sudoers and the SSH server configuration had restricted permissions.
+- Private baseline copies were stored with restrictive permissions.
+
+FILESYSTEM ACCESS
+- Department directories used root ownership, department group ownership,
+  and mode 2770 with SGID enabled.
+
+SSH SECURITY FINDINGS
+- The SSH service was active and enabled.
+- SSH configuration syntax validation succeeded.
+- At the time of this snapshot, PermitRootLogin and PasswordAuthentication
+  were enabled. X11 forwarding and TCP forwarding were also enabled.
+- These settings were observed, not changed by this assessment.
+- The SSH configuration should be reviewed and hardened before any
+  production deployment. This lab must not be described as fully hardened.
+
+FIREWALL AND SERVICES
+- firewalld was active, using the public zone.
+- The recorded allowed services included SSH, Cockpit, and DHCPv6 client.
+- Apache was listening on loopback only; HTTP was not opened in firewalld.
+
+SELINUX AND AUDITING
+- SELinux mode: Enforcing.
+- auditd service: active and enabled.
+- No SELinux AVC matches were recorded in the reviewed snapshot.
+
+CONCLUSION
+The assessment demonstrates inspection and documentation of Linux
+security controls. It identified SSH settings that require additional
+hardening before production use. No configuration changes were made
+by this assessment.
+
+Privacy note: raw authentication records, private IP addresses, MAC
+addresses, device identifiers, and personal account names were removed.

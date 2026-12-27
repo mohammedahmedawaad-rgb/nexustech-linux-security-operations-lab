@@ -1,0 +1,54 @@
+NEXUSTECH - CHANGE RECORD
+
+Ticket:
+NX-NET-005
+
+Date:
+Fri Dec 25 10:12:35 PM EET 2026
+
+Server:
+nexustech-rhel9
+
+Administrator:
+labadmin
+
+Module:
+Network Administration and Troubleshooting
+
+Objective:
+Inspect and document the RHEL 9 network configuration.
+
+Activities:
+1. Inspected NetworkManager devices.
+2. Reviewed active network connections.
+3. Inspected IPv4 and IPv6 addresses.
+4. Reviewed the routing table.
+5. Tested gateway reachability.
+6. Tested external IP connectivity.
+7. Reviewed DNS resolution.
+8. Verified SSH service and TCP port 22.
+9. Verified SSH connectivity from Windows.
+10. Reviewed Firewall zones and rules.
+11. Inspected network neighbor information.
+12. Reviewed listening TCP and UDP ports.
+
+Inventory:
+inventory/05-network-configuration.md
+
+Audit Report:
+reports/05-network-audit.txt
+
+Configuration Changes:
+No network addressing, gateway, DNS or Firewall
+configuration changes were intentionally applied.
+
+Security Notes:
+- Existing SSH management session preserved.
+- No additional network services exposed.
+- Firewall was inspected without changing its policies.
+
+Status:
+Refer to actual verification results in the audit report.
+
+Project:
+NexusTech Production Linux Operations & Security Lab

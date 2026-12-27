@@ -1,0 +1,59 @@
+NEXUSTECH - CHANGE RECORD
+
+Ticket:
+NX-OPS-004
+
+Date:
+Fri Dec 25 06:14:57 AM EET 2026
+
+Server:
+nexustech-rhel9
+
+Administrator:
+labadmin
+
+Module:
+Services, Processes and Package Management
+
+Packages:
+httpd-2.4.62-18.el9_9.1.x86_64
+curl-7.76.1-44.el9_9.1.x86_64
+openssh-server-9.9p1-17.el9_9.x86_64
+
+Apache Active:
+active
+
+Apache Enabled:
+enabled
+
+Apache Listener:
+LISTEN 0      511        127.0.0.1:80        0.0.0.0:*    users:(("httpd",pid=29333,fd=3),("httpd",pid=29332,fd=3),("httpd",pid=29331,fd=3),("httpd",pid=29329,fd=3))
+
+Changes:
+1. Inspected available DNF repositories.
+2. Inspected installed package versions.
+3. Installed Apache HTTP Server when repository access was available.
+4. Prepared a local-only HTTP service configuration.
+5. Validated Apache configuration.
+6. Enabled and started Apache.
+7. Inspected system processes and resource utilization.
+8. Tested local HTTP response.
+9. Reviewed service logs and Apache logs.
+
+Security:
+- Apache configured for localhost-only testing.
+- HTTP firewall access was not opened.
+- No production external exposure intended.
+- SSH configuration was not intentionally changed.
+
+Audit:
+reports/04-service-process-package-audit.txt
+
+Inventory:
+inventory/04-service-inventory.md
+
+Status:
+Refer to actual service and package verification results.
+
+Project:
+NexusTech Production Linux Operations & Security Lab

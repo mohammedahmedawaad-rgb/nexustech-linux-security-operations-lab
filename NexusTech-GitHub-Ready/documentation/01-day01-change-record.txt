@@ -1,0 +1,35 @@
+NEXUSTECH - SYSTEM ADMINISTRATION
+
+Project:
+NexusTech RHEL 9 Operations & Security Lab
+
+Phase:
+01 - Server Baseline & Provisioning
+
+Date:
+19 December 2026
+
+Server:
+nexustech-rhel9
+
+Operating System:
+Red Hat Enterprise Linux 9.9
+
+Initial Tasks:
+- Initial user verification
+- Administrative access verification
+- Project directory creation
+- System inventory collection
+- Storage and network inspection
+- SELinux and firewall status inspection
+- Initial account files backup
+- Server hostname configuration
+
+Security Notes:
+- Administrative operations performed using sudo
+- SELinux state preserved
+- No password files exported
+- Original configuration documented
+
+Status:
+Initial baseline completed.

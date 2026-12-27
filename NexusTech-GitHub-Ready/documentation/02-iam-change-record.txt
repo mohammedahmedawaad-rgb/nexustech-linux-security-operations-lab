@@ -1,0 +1,60 @@
+NEXUSTECH - CHANGE RECORD
+
+Ticket ID:
+NX-IAM-002
+
+Date:
+Wed Dec 23 04:19:08 AM EET 2026
+
+Server:
+nexustech-rhel9
+
+Administrator:
+labadmin
+
+Module:
+Identity and Access Management
+
+Change Objective:
+Implement employee account provisioning and department-based group management.
+
+Department Groups:
+- linux-admins
+- network-team
+- soc-analysts
+- developers
+- auditors
+
+Employee Accounts:
+- sysadmin01
+- netops01
+- soc01
+- dev01
+- audit01
+
+Access Control:
+- sysadmin01 assigned to wheel.
+- soc01 assigned to auditors as a supplementary group.
+- Ordinary employee accounts receive no sudo access.
+- labadmin retains existing administrative privileges.
+
+Password Management:
+Individual passwords configured interactively.
+No passwords stored in project documentation.
+
+Verification:
+- User account information inspected.
+- Group memberships inspected.
+- Home directories checked.
+- Sudo policy validated.
+- Employee access audit report generated.
+
+Evidence:
+- inventory/employee-access-matrix.md
+- reports/02-employee-access-audit.txt
+
+Status:
+Awaiting final verification and evidence review.
+
+Project:
+NexusTech Production Linux Operations & Security Lab

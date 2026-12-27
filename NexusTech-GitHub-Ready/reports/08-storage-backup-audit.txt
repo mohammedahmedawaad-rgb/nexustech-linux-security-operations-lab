@@ -1,0 +1,137 @@
+========================================
+NEXUSTECH - STORAGE INVENTORY
+========================================
+
+===== DATE =====
+Sat Dec 26 06:12:22 PM EET 2026
+
+===== SERVER =====
+nexustech-rhel9
+
+===== BLOCK DEVICES =====
+NAME                MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sr0                  11:0    1 1024M  0 rom  
+nvme0n1             259:0    0   25G  0 disk 
+├─nvme0n1p1         259:1    0    1G  0 part /boot
+└─nvme0n1p2         259:2    0   24G  0 part 
+  ├─rhel_nexus-root 253:0    0   22G  0 lvm  /
+  └─rhel_nexus-swap 253:1    0    2G  0 lvm  [SWAP]
+
+===== FILESYSTEM DETAILS =====
+NAME                FSTYPE      FSVER    LABEL UUID                                   FSAVAIL FSUSE% MOUNTPOINTS
+sr0                                                                                                  
+nvme0n1                                                                                              
+├─nvme0n1p1         xfs                        [REDACTED-UUID]    557.1M    42% /boot
+└─nvme0n1p2         LVM2_member LVM2 001       Torxym-Z7JW-kGGQ-G6d4-4AmI-ffio-WR1Kiz                
+  ├─rhel_nexus-root xfs                        [REDACTED-UUID]     18.9G    14% /
+  └─rhel_nexus-swap swap        1              [REDACTED-UUID]                  [SWAP]
+
+===== DISK CAPACITY =====
+Filesystem                  Type      Size  Used Avail Use% Mounted on
+devtmpfs                    devtmpfs  815M     0  815M   0% /dev
+tmpfs                       tmpfs     838M     0  838M   0% /dev/shm
+tmpfs                       tmpfs     335M  5.0M  330M   2% /run
+/dev/mapper/rhel_nexus-root xfs        22G  3.0G   19G  14% /
+/dev/nvme0n1p1              xfs       960M  403M  558M  42% /boot
+tmpfs                       tmpfs     168M     0  168M   0% /run/user/1000
+
+===== INODE CAPACITY =====
+Filesystem                  Inodes IUsed IFree IUse% Mounted on
+devtmpfs                      204K   455  204K    1% /dev
+tmpfs                         210K     2  210K    1% /dev/shm
+tmpfs                         800K   782  800K    1% /run
+/dev/mapper/rhel_nexus-root    11M   57K   11M    1% /
+/dev/nvme0n1p1                512K   369  512K    1% /boot
+tmpfs                          42K    16   42K    1% /run/user/1000
+
+===== ROOT MOUNT =====
+TARGET SOURCE                      FSTYPE OPTIONS
+/      /dev/mapper/rhel_nexus-root xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+
+===== COMPANY DATA MOUNT =====
+TARGET SOURCE                      FSTYPE OPTIONS
+/      /dev/mapper/rhel_nexus-root xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+
+===== PROJECT SIZE =====
+148K	~/NexusTech-RHEL-Admin
+
+===== COMPANY DATA SIZE =====
+20K	/srv/nexustech
+===== BACKUP SOURCE SIZES =====
+20K	/srv/nexustech/departments
+32K	inventory
+32K	documentation
+64K	reports
+
+===== AVAILABLE BACKUP SPACE =====
+Filesystem                   Size  Used Avail Use% Mounted on
+/dev/mapper/rhel_nexus-root   22G  3.0G   19G  14% /
+===== RESTORE VERIFICATION =====
+PASS: Department data matches
+PASS: Inventory files match
+PASS: Documentation files match
+Files reports/08-storage-backup-audit.txt and /tmp/nexustech-restore.LrEQCh/reports/08-storage-backup-audit.txt differ
+FAIL: Reports mismatch
+==========================================
+NEXUSTECH - STORAGE & BACKUP FINAL AUDIT
+==========================================
+
+===== STORAGE CAPACITY =====
+Filesystem                  Type      Size  Used Avail Use% Mounted on
+devtmpfs                    devtmpfs  815M     0  815M   0% /dev
+tmpfs                       tmpfs     838M     0  838M   0% /dev/shm
+tmpfs                       tmpfs     335M  5.0M  330M   2% /run
+/dev/mapper/rhel_nexus-root xfs        22G  3.0G   19G  14% /
+/dev/nvme0n1p1              xfs       960M  403M  558M  42% /boot
+tmpfs                       tmpfs     168M     0  168M   0% /run/user/1000
+Filesystem                  Inodes IUsed IFree IUse% Mounted on
+devtmpfs                      204K   455  204K    1% /dev
+tmpfs                         210K     2  210K    1% /dev/shm
+tmpfs                         800K   786  800K    1% /run
+/dev/mapper/rhel_nexus-root    11M   57K   11M    1% /
+/dev/nvme0n1p1                512K   369  512K    1% /boot
+tmpfs                          42K    16   42K    1% /run/user/1000
+
+===== BACKUP ARCHIVE =====
+-rw-------. 1 labadmin labadmin 18K Dec 26 20:34 ~/NexusTech-RHEL-Admin/backups/nexustech-backup-20261226-203342.tar.gz
+
+===== CHECKSUM VERIFICATION =====
+~/NexusTech-RHEL-Admin/backups/nexustech-backup-20261226-203342.tar.gz: OK
+
+===== ARCHIVE CONTENT =====
+departments/
+departments/linux/
+departments/linux/linux-validation.txt
+departments/network/
+departments/network/network-validation.txt
+departments/soc/
+departments/soc/soc-validation.txt
+departments/development/
+departments/development/development-validation.txt
+departments/audit/
+departments/audit/audit-validation.txt
+inventory/
+inventory/employee-access-matrix.md
+inventory/03-department-directory-map.md
+inventory/04-service-inventory.md
+inventory/05-network-configuration.md
+inventory/06-security-baseline.md
+inventory/07-soc-use-cases.md
+inventory/07-soc-log-source-inventory.md
+documentation/
+documentation/01-day01-change-record.txt
+documentation/02-iam-change-record.txt
+documentation/03-filesystem-permissions-change-record.txt
+documentation/04-service-management-change-record.txt
+documentation/05-network-change-record.txt
+documentation/06-security-hardening-change-record.md
+documentation/07-soc-investigation-change-record.md
+reports/
+reports/02-employee-access-audit.txt
+reports/03-filesystem-permissions-audit.txt
+
+===== BACKUP LOCATION =====
+~/NexusTech-RHEL-Admin/backups/nexustech-backup-20261226-203342.tar.gz
+
+===== OFF-HOST BACKUP VERIFICATION =====
+PASS: Windows-host copy verified at C:\Users\MA\Documents\NexusTech-Backups

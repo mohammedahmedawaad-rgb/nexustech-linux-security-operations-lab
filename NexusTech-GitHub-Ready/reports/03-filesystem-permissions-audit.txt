@@ -1,0 +1,42 @@
+==========================================
+NEXUSTECH - FILESYSTEM PERMISSION AUDIT
+==========================================
+
+DATE:
+Thu Dec 24 04:48:50 AM EET 2026
+
+SERVER:
+nexustech-rhel9
+
+===== DIRECTORY OWNERSHIP AND PERMISSIONS =====
+drwxrws--- | 2770 | root:linux-admins | /srv/nexustech/departments/linux
+drwxrws--- | 2770 | root:network-team | /srv/nexustech/departments/network
+drwxrws--- | 2770 | root:soc-analysts | /srv/nexustech/departments/soc
+drwxrws--- | 2770 | root:developers | /srv/nexustech/departments/development
+drwxrws--- | 2770 | root:auditors | /srv/nexustech/departments/audit
+
+===== TEST FILE OWNERSHIP =====
+/srv/nexustech/departments:
+total 0
+drwxrws---. 2 root auditors     34 Dec 24 04:37 audit
+drwxrws---. 2 root developers   40 Dec 24 04:37 development
+drwxrws---. 2 root linux-admins 34 Dec 24 04:37 linux
+drwxrws---. 2 root network-team 36 Dec 24 04:37 network
+drwxrws---. 2 root soc-analysts 32 Dec 24 04:37 soc
+ls: cannot open directory '/srv/nexustech/departments/audit': Permission denied
+ls: cannot open directory '/srv/nexustech/departments/development': Permission denied
+ls: cannot open directory '/srv/nexustech/departments/linux': Permission denied
+ls: cannot open directory '/srv/nexustech/departments/network': Permission denied
+ls: cannot open directory '/srv/nexustech/departments/soc': Permission denied
+
+===== NETWORK ACCESS TEST =====
+PASS: Network team access
+
+===== DEVELOPER RESTRICTION TEST =====
+PASS: Developer access denied
+
+===== SOC AUDIT ACCESS TEST =====
+PASS: SOC can read audit validation file
+
+===== NETWORK AUDIT RESTRICTION TEST =====
+PASS: Network access denied

@@ -1,0 +1,57 @@
+NEXUSTECH - CHANGE RECORD
+
+Ticket ID:
+NX-FS-003
+
+Date:
+Thu Dec 24 04:49:23 AM EET 2026
+
+Server:
+nexustech-rhel9
+
+Administrator:
+labadmin
+
+Module:
+File System and Permissions Management
+
+Objective:
+Create department-specific directories and enforce
+access restrictions through Linux ownership and permissions.
+
+Changes Applied:
+
+1. Created /srv/nexustech/departments directory structure.
+2. Assigned root ownership to department directories.
+3. Assigned department-specific group ownership.
+4. Applied 2770 directory permissions.
+5. Enabled SGID on department directories.
+6. Created department validation files using employee accounts.
+7. Used temporary umask 0007 for group-based file sharing.
+8. Tested permitted and denied department access.
+9. Generated directory permission audit report.
+
+Departments:
+- Linux
+- Network
+- SOC
+- Development
+- Audit
+
+Documentation:
+inventory/03-department-directory-map.md
+
+Audit Report:
+reports/03-filesystem-permissions-audit.txt
+
+Security Notes:
+- No system-wide umask changes were made.
+- No broad recursive permission changes were performed.
+- Department isolation was tested using employee accounts.
+
+Status:
+Implementation and verification results recorded
+in the accompanying audit report.
+
+Project:
+NexusTech Production Linux Operations & Security Lab
